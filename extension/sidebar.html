@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECOM Sync</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="sidebar-body">
+
+  <!-- ── Header ─────────────────────────────────────────────── -->
+  <header class="sidebar-header">
+    <div class="sidebar-logo">
+      <span class="logo-icon">⚡</span>
+      <div class="logo-text">
+        <span class="logo-title">ECOM Sync</span>
+        <span class="logo-sub">v0.1 — eBay Case Tracker</span>
+      </div>
+    </div>
+    <button id="btn-close" class="icon-btn" aria-label="Close sidebar" title="Close">✕</button>
+  </header>
+
+  <!-- ── Step 1: Extract ─────────────────────────────────────── -->
+  <section class="sidebar-section" id="section-extract">
+    <div class="section-label">Step 1 — Extract</div>
+    <p class="section-hint">Read case fields from the current page.</p>
+    <button id="btn-extract" class="btn btn-primary">
+      <span class="btn-icon">🔍</span> Extract Case Data
+    </button>
+    <div id="extract-status" class="status-msg hidden"></div>
+  </section>
+
+  <!-- ── Step 2: Preview ─────────────────────────────────────── -->
+  <section class="sidebar-section hidden" id="section-preview">
+    <div class="section-label">Step 2 — Preview &amp; Verify</div>
+    <p class="section-hint">Review extracted fields before sending. Confirm accuracy.</p>
+
+    <!-- Case type badge -->
+    <div class="preview-badge-row">
+      <span class="preview-label">Case Type Signal</span>
+      <span id="preview-case-type-badge" class="badge badge-unknown">—</span>
+    </div>
+
+    <!-- Missing fields warning -->
+    <div id="missing-fields-banner" class="alert alert-warn hidden">
+      <span class="alert-icon">⚠</span>
+      <span id="missing-fields-text"></span>
+    </div>
+
+    <!-- Field table -->
+    <div class="preview-table-wrap">
+      <table class="preview-table" id="preview-table">
+        <colgroup>
+          <col style="width:38%" />
+          <col style="width:62%" />
+        </colgroup>
+        <tbody>
+          <!-- Populated by sidebar.js -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Action row -->
+    <div class="preview-actions">
+      <button id="btn-re-extract" class="btn btn-ghost">↺ Re-extract</button>
+      <button id="btn-copy" class="btn btn-ghost" title="Copy A–G as tab-separated row">📋 Copy Row</button>
+      <button id="btn-send" class="btn btn-primary">
+        <span class="btn-icon">📤</span> Send to Sheets
+      </button>
+    </div>
+  </section>
+
+  <!-- ── Step 3: Result ──────────────────────────────────────── -->
+  <section class="sidebar-section hidden" id="section-result">
+    <div class="section-label">Step 3 — Result</div>
+
+    <div id="result-success" class="result-card result-success hidden">
+      <span class="result-icon">✅</span>
+      <div class="result-body">
+        <strong>Case synced successfully</strong>
+        <span id="result-case-id" class="result-sub"></span>
+      </div>
+    </div>
+
+    <div id="result-error" class="result-card result-error hidden">
+      <span class="result-icon">❌</span>
+      <div class="result-body">
+        <strong>Sync failed</strong>
+        <span id="result-error-msg" class="result-sub"></span>
+      </div>
+    </div>
+
+    <!-- Reasoning output (populated after success) -->
+    <div id="reasoning-output" class="reasoning-block hidden">
+      <div class="section-label">Suggested Closing Scenario</div>
+      <div class="reasoning-notice">
+        ⚠ This is a <em>non-binding</em> suggestion for agent review only.
+        Do not auto-apply.
+      </div>
+      <div id="reasoning-fields"></div>
+    </div>
+
+    <div class="result-actions">
+      <button id="btn-reset" class="btn btn-ghost">← New Case</button>
+    </div>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────────────────────── -->
+  <footer class="sidebar-footer">
+    <span class="footer-note">No OAuth tokens transmitted · Human verification required</span>
+  </footer>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "ECOM Sync — eBay Case Tracker",
+  "version": "0.1.0",
+  "description": "Extracts case data from authenticated eBay case pages and writes structured results to a Google Sheets tracker via Apps Script.",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite"
+  ],
+
+  "host_permissions": [
+    "https://payops.muse.vip.ebay.com/*",
+    "https://script.google.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://payops.muse.vip.ebay.com/*"],
+      "js": ["contentScript.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["sidebar.html", "sidebar.js", "styles.css"],
+      "matches": ["https://payops.muse.vip.ebay.com/*"]
+    }
+  ],
+
+  "action": {
+    "default_title": "ECOM Sync"
+  }
+}
